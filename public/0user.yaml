@@ -1,93 +1,110 @@
-name: John Doe
+name: Aman Luqman
 role: Software Engineer
 home:
   bio: Generalist software engineer focused on building reliable, maintainable systems — equally comfortable across the frontend, backend, and infrastructure layers.
-  note: Thanks for visiting! This is a demo site with placeholder content.
+  # note: TODO: This key replaces the Spotify "now playing" widget. I have it disabled right now because it's not quirky enough. Add something here.
 spotify:
-  enabled: true
+  enabled: false
   endpoint: https://spotify-np.wqqz.dev/
 site:
-  name: example.com
-  url: https://imwqqz.github.io
-  title: John Doe - Software Engineer
+  name: solunaceae.dev
+  url: https://solunaceae.dev
+  title: Aman Luqman - Software Engineer
   description: Software engineer specializing in web applications, APIs, and cloud infrastructure
   locale: en_US
   ogImage: ""
 contacts:
   - label: email
-    text: john.doe@example.com
-    href: "mailto:john.doe@example.com"
+    text: raven@solunaceae.dev
+    href: mailto:raven@solunaceae.dev
   - label: github
-    text: "@johndoe"
-    href: https://github.com/johndoe
+    text: "@solunaceae"
+    href: https://github.com/solunaceae
     target: _blank
     rel: noopener noreferrer
-  - label: twitter
-    text: "@johndoe"
-    href: https://x.com/johndoe
-    target: _blank
-    rel: noopener noreferrer
-  - label: discord
-    text: "@johndoe"
-    href: https://discord.com/users/000000000000000000
+  - label: linkedin 
+    text: "@amanluqman"
+    href: https://www.linkedin.com/in/amanluqman/
     target: _blank
     rel: noopener noreferrer
 resume:
-  name: John Doe
+  name: Aman Luqman
   role: Software Engineer
   bio: Software engineer with a broad background across web applications, APIs, databases, and cloud infrastructure. Focused on clean architecture, automation, and shipping reliable software.
   downloads:
     cv:
       label: download cv
-      text: cv.pdf
-      href: /cv.pdf
-      filename: john-doe-cv.pdf
-    pgp:
-      label: download pgp
-      text: publickey.asc
-      href: /pgp/publickey.asc
-      filename: publickey.asc
+      text: resume.pdf
+      href: /aman-luqman-resume.pdf
+      filename: aman-luqman-resume.pdf
+    # pgp:
+    #   label: download pgp
+    #   text: publickey.asc
+    #   href: /pgp/publickey.asc
+    #   filename: publickey.asc
   pgpFingerprint: AAAA AAAA AAAA AAAA AAAA AAAA AAAA
   experience:
     - role: Senior Software Engineer
-      company: Example Company
-      period: 2023 — Present
+      company: prolaio, Inc.
+      period: July 2026 - Current
       description:
-        - Led feature development for a large-scale web application, improving reliability and performance.
-        - Designed and maintained internal tooling, CI pipelines, and automated testing strategies.
-        - Mentored junior engineers and drove code review and architecture discussions.
+        - Migrated legacy API ingestion onto a gRPC-driven orchestration platform, replacing event-time polling with ingestion-timestamp cursors to resolve late-arriving data drops and ensure data completeness.
+        - Architected an automated third-party ingestion service (SFTP, GCS, REST APIs) with a reusable schema-validation framework, quarantining non-compliant payloads to protect downstream consumers with Datadog logging.
+        - Engineered HIPAA-compliant backend workflows enforcing strict role-based access control (RBAC) and PII/PHI governance for validated medical-grade systems.
+        - Defined, scoped, and mentored a software engineering intern through the end-to-end design, testing, and production deployment of a new clinical trial adherence tracking service.
     - role: Software Engineer
-      company: Example Company
-      period: 2021 — 2023
+      company: prolaio, Inc.
+      period: April 2024 - July 2026
       description:
-        - Built and shipped REST and GraphQL APIs backed by relational and NoSQL databases.
-        - Deployed and operated services on cloud infrastructure with monitoring and alerting.
-        - Collaborated across teams to plan and deliver multi-quarter product initiatives.
+        - Contributed to development of a Python SDK to facilitate features from a data platform’s REST API.
+        - Developed Metaflow flows with Terraform to automate deployments of Google Cloud resources in GKE and CloudRun.
+        - Created and enhanced automated unit and data-validation tests across Cassandra/MySQL, Google Cloud Storage, and BigQuery.
+        - Implemented dependency scanning bots in both GitHub and GitLab-based repositories.
+    - role: Web/Data Software Engineer
+      company: Pareto Intelligence 
+      period: June 2023 — April 2024
+      description:
+        - Orchestrated effort to optimize time-sensitive report generation by moving to an asynchronous model of generation using Scala Futures, Akka actors, and the AWS SDK, reducing load times from minutes to seconds.
+        - Pioneered an interface for a functional Go-based web server to automatically integrate user Tableau data seamlessly.
+        - Fortified Scala-based web services by introducing test-driven development standards, such as mocks and unit tests enforcing minimum code coverage thresholds.
+        - Designed and implemented novel solutions to allow legacy microservices to leverage AWS Athena and S3 as a persistence layer.
+    - role: Cloud Software Engineer
+      company: physIQ 
+      period: June 2021 — December 2023 (part time after June)
+      description:
+        - Enhanced Flink job runtime performance by 20% by creating custom data serializers using Protobuf and Flatbuffers.
+        - Improved test coverage of codebase by 40%+ by integrating SonarQube static analysis across Python and Kotlin repositories.
+        - Improved validation schemas for algorithm pipelines via REST API routes using Dropwizard.
+        - Enabled Windows users to develop and partake in algorithm development research via the creation of a system-agnostic build tool, leveraging Python and Nox.
   skills:
     - category: Languages
       items:
-        - TypeScript
-        - JavaScript
         - Python
-        - Go
+        - Kotlin
         - SQL
-        - Bash
+        - Java
+        - Scala
+        - Elixir
+        - Rust
+        - Go
     - category: Frameworks & Libraries
       items:
         - React
-        - Node.js
-        - Express
+        - Metaflow
+        - Dagster
+        - Phoenix / LiveView
         - Astro
-        - Prisma
         - Tailwind CSS
     - category: Infrastructure
       items:
         - Docker
         - Kubernetes
-        - AWS
-        - GCP
+        - Linux
+        - Amazon Web Services (AWS)
+        - Google Cloud (GCP)
+        - Relational databases (Postgres, MySQL, etc.)
         - Terraform
-        - CI/CD
+        - CI/CD (GitHub Actions/GitLab CI)
     - category: Practices
       items:
         - Testing
@@ -96,6 +113,8 @@ resume:
         - Observability
         - Security Awareness
   education:
-    - degree: B.S. in Computer Science
-      institution: Example University
-      period: 2017 — 2021
+    - degree: Bachelor of Science | Computer Science
+      institution: Illinois Institute of Technology
+      period: 2020 — 2022
+      details:
+        - "GPA: 4.0"

@@ -88,7 +88,7 @@ const processor = unified({
 })
 
 export default defineConfig({
-    site: 'https://imwqqz.github.io',
+    site: 'https://solunaceae.dev',
     base,
     integrations: [react()],
     vite: {
