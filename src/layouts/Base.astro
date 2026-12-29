@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import Navigation from '../components/Navigation.astro';
+import { ClientRouter } from 'astro:transitions';
 import { info } from '../lib/info.ts';
 import { absoluteUrl, pageUrl, withBase } from '../lib/paths.ts';
 
@@ -12,7 +13,7 @@ const canonical = pageUrl(Astro.url.pathname);
 const siteLocale = info.site.locale ?? 'en_US';
 const ogImageUrl = absoluteUrl(ogImage || info.site.ogImage || '/og.png');
 ---
-<html lang="en">
+<html lang="en" transition:animate="fade">
 <head>
     <meta charset="utf-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
@@ -29,14 +30,18 @@ const ogImageUrl = absoluteUrl(ogImage || info.site.ogImage || '/og.png');
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap"
           rel="stylesheet"/>
     <script is:inline>
-      (() => {
+      function applyTheme() {
         let stored = null;
         try {
           stored = localStorage.getItem('theme');
         } catch {}
         const dark = stored ? stored === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
         document.documentElement.classList.toggle('dark', dark);
-      })();
+      };
+
+      applyTheme()
+
+      document.addEventListener("astro:after-swap", applyTheme)
     </script>
 
     <meta property="og:type" content={type}/>
@@ -70,6 +75,8 @@ const ogImageUrl = absoluteUrl(ogImage || info.site.ogImage || '/og.png');
         }
       }).replace(/</g, '\\u003c')} />
     )}
+
+    <ClientRouter />
 </head>
 <body class="font-sans antialiased bg-background text-foreground flex flex-col min-h-screen">
 <Navigation />

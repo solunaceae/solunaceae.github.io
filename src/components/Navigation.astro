@@ -30,8 +30,6 @@ function linkClass(href: string) {
         );
       })}
       <span aria-hidden="true" class="hidden text-border sm:inline">|</span>
-      <GlobalSearch />
-      <span aria-hidden="true" class="hidden text-border sm:inline">|</span>
       <button
         type="button"
         data-theme-toggle
@@ -41,8 +39,8 @@ function linkClass(href: string) {
     </div>
   </div>
 </nav>
-<script is:inline>
-  (() => {
+<script>
+  function modeSelector() {
     const button = document.querySelector('[data-theme-toggle]');
     const label = document.querySelector('[data-theme-label]');
     if (!button || !label) return;
@@ -59,5 +57,9 @@ function linkClass(href: string) {
       } catch {}
       sync();
     });
-  })();
+  }
+
+  modeSelector();
+  
+  document.addEventListener("astro:page-load", modeSelector)
 </script>
