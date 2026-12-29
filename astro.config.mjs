@@ -98,4 +98,6 @@ export default defineConfig({
         syntaxHighlight: false,
         processor,
     },
+    prefetch: true,
+    trailingSlash: 'always'
 })

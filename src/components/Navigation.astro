@@ -4,9 +4,9 @@ import { stripBase, withBase } from '../lib/paths';
 
 const links = [
   { href: '/', label: 'Home' },
-  { href: '/archives', label: 'Archive' },
-  { href: '/synapsis', label: 'Synapsis' },
-  { href: '/resume', label: 'Resume' },
+  { href: '/archives/', label: 'Archive' },
+  { href: '/synapsis/', label: 'Synapsis' },
+  { href: '/resume/', label: 'Resume' },
 ];
 const pagePath = stripBase(Astro.url.pathname);
 function isActiveHref(href: string) {
